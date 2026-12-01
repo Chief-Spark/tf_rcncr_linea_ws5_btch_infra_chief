@@ -17,7 +17,7 @@ enable_create_role   = true
 reconocer_account_id = "453645298399"
 reconocer_stage      = "stg"
 novedades_prefix     = "nov/"
-ctl_final_name       = "7_tablas_finish.json"
+ctl_final_name       = "7_tablas_finish000.json" # UNLOAD de un solo archivo: Redshift agrega 000
 
 # --- Redshift Bureau ---
 # PENDIENTE: cluster, base de datos y usuario de carga. Mientras el cluster este

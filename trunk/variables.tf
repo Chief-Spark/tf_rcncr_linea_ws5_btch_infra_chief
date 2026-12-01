@@ -78,7 +78,7 @@ variable "novedades_prefix" {
 variable "ctl_final_name" {
   description = "Archivo de control que escribe Redshift Reconocer al terminar las 7 tablas. Es el unico que dispara la carga. Igual que en la cuenta Reconocer."
   type        = string
-  default     = "7_tablas_finish.json"
+  default     = "7_tablas_finish000.json"
 }
 
 # --- Redshift Bureau ---

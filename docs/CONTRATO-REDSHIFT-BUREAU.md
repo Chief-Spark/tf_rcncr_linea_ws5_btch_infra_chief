@@ -14,7 +14,7 @@ Nombres de ejemplo en DEV. En otros ambientes cambian el stage y las cuentas
 
 ## 1. Que hace la Step Function
 
-1. Toma el `run_id` de la carpeta del archivo final (`nov/<run_id>/7_tablas_finish.json`).
+1. Toma el `run_id` de la carpeta del archivo final (`nov/<run_id>/7_tablas_finish000.json`; Redshift Reconocer le agrega `000` al UNLOAD de un solo archivo).
 2. `CALL bdm_datos.sp_registrar_ctl_novedad(:run_id, :s3_uri)`.
 3. Por cada una de las 7 tablas, 2 a la vez (`carga_max_concurrency`):
    `CALL bdm_datos.sp_cargar_novedad(:run_id, :tabla)`.

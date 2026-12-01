@@ -32,7 +32,7 @@ Los archivos .tf dentro de estas carpetas provienen de trunk/ durante el pipelin
 Cuenta **Procesos Batch** (Redshift Bureau) de Reconocer Master En Linea. Es la
 otra punta de `TF_RCNCR_LINEA_WS5_INFRA` (cuenta Reconocer): cuando Redshift
 Reconocer termina el UNLOAD de las 7 tablas y escribe
-`nov/<run_id>/7_tablas_finish.json`, la cuenta Reconocer reenvia ese evento al
+`nov/<run_id>/7_tablas_finish000.json`, la cuenta Reconocer reenvia ese evento al
 bus `default` de esta cuenta y aqui se cargan las mismas novedades en Redshift
 Bureau.
 
