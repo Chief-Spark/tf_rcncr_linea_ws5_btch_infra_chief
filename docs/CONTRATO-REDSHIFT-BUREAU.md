@@ -1,11 +1,13 @@
 # Contrato con Redshift Bureau — carga de novedades
 
 Lo que la Step Function `<prefijo>-upload-bureau-sfn` espera de Redshift Bureau.
-Los procedimientos y tablas van en los repos de Redshift (RITM5340235):
+Los procedimientos y tablas van en los repos de Redshift **Bureau**
+(RITM5493961, BR = Bureau). No en los `A_RCNCR_LN_RDSHFT_*`: esos despliegan en
+Redshift Reconocer.
 
-- `A_RCNCR_LN_RDSHFT_STRCT`: tablas de control y de llaves.
-- `A_RCNCR_LN_RDSHFT_PGM`: procedimientos.
-- `A_RCNCR_LN_RDSHFT_DT`: datos de la tabla de llaves.
+- `A_RCNCR_LN_BR_RDSHFT_STRCT`: tablas de control y de llaves.
+- `A_RCNCR_LN_BR_RDSHFT_PGM`: procedimientos.
+- `A_RCNCR_LN_BR_RDSHFT_DT`: datos de la tabla de llaves.
 
 Nombres de ejemplo en DEV. En otros ambientes cambian el stage y las cuentas
 (ver README).
