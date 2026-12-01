@@ -1,62 +1,71 @@
 version: 1.0.1
 global:
-  application: null
+  application: reconocer-linea-ws5-btch-infra
   tech: terraform
   language: terraform
   jdk: 8
+# Cuentas Procesos Batch por ambiente: develop 651706752126, qa 124355679563,
+# demo 311141534073, production 324037294240 (state en dto-terraform-<cuenta>).
 develop:
   before_deploy:
     cmd: cp -r trunk/* develop/
   after_build:
     sonarQubeScan:
       sources: .
-      projectKey: null
-      projectName: null
+      projectKey: SP-LATAM:EITS:DevSecOp:29197_Procesos-Especiales-Batch-AWS
+      projectName: SP-LATAM:EITS:DevSecOp:29197_Procesos-Especiales-Batch-AWS
       projectVersion: 1.0
-      terraform.provider.aws.version: 5.51.1
+      terraform.provider.aws.version: 6.48.0
   deploy:
     terraform:
-      accountid: null
+      accountid: 651706752126
+      tfVersion: 1.9.0
 qa:
   before_deploy:
     cmd: cp -r trunk/* qa/
   after_build:
     sonarQubeScan:
       sources: .
-      projectKey: null
-      projectName: null
+      projectKey: SP-LATAM:EITS:DevSecOp:29197_Procesos-Especiales-Batch-AWS
+      projectName: SP-LATAM:EITS:DevSecOp:29197_Procesos-Especiales-Batch-AWS
       projectVersion: 1.0
-      terraform.provider.aws.version: 5.51.1
+      terraform.provider.aws.version: 6.48.0
   deploy:
     terraform:
-      accountid: null
+      accountid: 124355679563
+      tfVersion: 1.9.0
 demo:
   before_deploy:
     cmd: cp -r trunk/* demo/
   deploy:
     terraform:
-      accountid: null
+      accountid: 311141534073
+      tfVersion: 1.9.0
 production:
   before_deploy:
     cmd: cp -r trunk/* production/
   deploy:
     terraform:
-      accountid: null
+      accountid: 324037294240
+      tfVersion: 1.9.0
 qa_rllbck:
   before_deploy:
     cmd: cp -r trunk/* qa/
   deploy:
     terraform:
-      accountid: null
+      accountid: 124355679563
+      tfVersion: 1.9.0
 demo_rllbck:
   before_deploy:
     cmd: cp -r trunk/* demo/
   deploy:
     terraform:
-      accountid: null
+      accountid: 311141534073
+      tfVersion: 1.9.0
 production_rllbck:
   before_deploy:
     cmd: cp -r trunk/* production/
   deploy:
     terraform:
-      accountid: null
+      accountid: 324037294240
+      tfVersion: 1.9.0
