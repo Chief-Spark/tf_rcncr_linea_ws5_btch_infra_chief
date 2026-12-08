@@ -103,16 +103,11 @@ data "aws_iam_policy_document" "sfn_upload" {
     resources = [local.arns.redshift_cluster]
   }
 
-  # DescribeStatement no admite recurso; se limita a las sentencias del propio rol.
+  # DescribeStatement no admite recurso ni condicion de dueno: la Step Function usa otra sesion en cada llamada.
   statement {
     sid       = "DataApiDescribe"
     actions   = ["redshift-data:DescribeStatement"]
-    resources = ["*"]
-    condition {
-      test     = "StringEquals"
-      variable = "redshift-data:statement-owner-iam-userid"
-      values   = ["$${aws:userid}"]
-    }
+    resources = ["*"]
   }
 
   statement {
