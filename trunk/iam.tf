@@ -107,7 +107,7 @@ data "aws_iam_policy_document" "sfn_upload" {
   statement {
     sid       = "DataApiDescribe"
     actions   = ["redshift-data:DescribeStatement"]
-    resources = ["*"]
+    resources = ["*"]
   }
 
   statement {
