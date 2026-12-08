@@ -120,6 +120,12 @@ variable "sp_cargar_tabla" {
   default     = "sp_cargar_novedad"
 }
 
+variable "sp_log_error" {
+  description = "Procedimiento que la Step Function llama cuando un paso falla, para dejarlo en el historial: CALL <esquema>.<sp>(run_id, tabla, error, causa)."
+  type        = string
+  default     = "sp_log_novedad"
+}
+
 variable "tablas" {
   description = "Las 7 tablas que se cargan en Redshift Bureau (mismos nombres que las carpetas data/<tabla>/ del UNLOAD)."
   type        = list(string)

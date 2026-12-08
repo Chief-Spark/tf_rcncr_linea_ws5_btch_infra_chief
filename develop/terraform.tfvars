@@ -20,12 +20,13 @@ novedades_prefix     = "nov/"
 ctl_final_name       = "7_tablas_finish000.json" # UNLOAD de un solo archivo: Redshift agrega 000
 
 # --- Redshift Bureau ---
-# PENDIENTE: cluster, base de datos y usuario de carga. Mientras el cluster este
-# vacio solo se crean el permiso del bus y el rol redshift-bureau-copy (que hay
-# que asociar al cluster Bureau).
-redshift_cluster_identifier = ""
-redshift_database           = ""
-redshift_db_user            = ""
+# Cluster procesosbatch, base dba_batch y usuario user_sp: los mismos de
+# tf_pesvno y tf_fw_dynbtch en DEV. El rol redshift-bureau-copy ya esta asociado
+# al cluster (RITM5556643). Con el cluster definido se crean la regla
+# upload-bureau y la Step Function.
+redshift_cluster_identifier = "eec-aws-us-eits-procesosbatch-dev-redshift"
+redshift_database           = "dba_batch"
+redshift_db_user            = "user_sp"
 redshift_schema             = "bdm_datos"
 
 # Tablas que se cargan a la vez (Bureau no se pausa: empezar bajo y medir).

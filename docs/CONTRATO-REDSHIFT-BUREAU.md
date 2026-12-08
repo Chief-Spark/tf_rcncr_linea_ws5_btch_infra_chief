@@ -1,13 +1,17 @@
 # Contrato con Redshift Bureau — carga de novedades
 
 Lo que la Step Function `<prefijo>-upload-bureau-sfn` espera de Redshift Bureau.
-Los procedimientos y tablas van en los repos de Redshift **Bureau**
-(RITM5493961, BR = Bureau). No en los `A_RCNCR_LN_RDSHFT_*`: esos despliegan en
-Redshift Reconocer.
+Los procedimientos y tablas van en los repos de los SP de producto Batch, que
+despliegan en Redshift Bureau (cluster procesosbatch, base `dba_batch`), paquete
+`deploy/redshift/reconocer` (HU SLCOPRBA-1579; la copia es la HU SLCOPRBA-2263).
+No en los `A_RCNCR_LN_RDSHFT_*`: esos despliegan en Redshift Reconocer. Los
+`A_RCNCR_LN_BR_RDSHFT_*` (RITM5493961) no tienen onboarding Redshift en DevSecOps.
 
-- `A_RCNCR_LN_BR_RDSHFT_STRCT`: tablas de control y de llaves.
-- `A_RCNCR_LN_BR_RDSHFT_PGM`: procedimientos.
-- `A_RCNCR_LN_BR_RDSHFT_DT`: datos de la tabla de llaves.
+- `SP_RCNCR_BTCH_RDSHFT_STRCT`: tablas de control, de llaves, de configuracion,
+  historial `ctl_novedad_carga` y las 7 `mat_*` en `bdm_datos`.
+- `SP_RCNCR_BTCH_RDSHFT_PGM`: `sp_registrar_ctl_novedad`, `sp_cargar_novedad` y
+  `sp_log_novedad`.
+- `SP_RCNCR_BTCH_RDSHFT_DT`: llaves de las 7 tablas y configuracion por ambiente.
 
 Nombres de ejemplo en DEV. En otros ambientes cambian el stage y las cuentas
 (ver README).
@@ -23,6 +27,12 @@ Nombres de ejemplo en DEV. En otros ambientes cambian el stage y las cuentas
 4. Cada 10 s (registro) o 30 s (tablas) pregunta a la Data API como va la orden:
    - `FINISHED`: sigue con la siguiente.
    - `FAILED` o `ABORTED`: la corrida termina en falla.
+5. Si algo falla (orden `FAILED`/`ABORTED` o excepcion de un paso), antes de
+   terminar en falla llama una vez, sin esperar,
+   `CALL bdm_datos.sp_log_novedad(:run_id, :tabla, :error, :causa)`, con
+   `tabla = 'ctl_novedad'` en el registro o la tabla del paso que fallo. Asi
+   quedan en `ctl_novedad_carga` los fallos que el procedimiento no alcanza a
+   registrar (orden abortada o que ni arranco).
 
 Los valores van como **parametros de la Data API** (`:run_id`, `:tabla`), no
 pegados al SQL. La Step Function no lee S3 ni valida datos: **Redshift valida y
